@@ -132,7 +132,8 @@ final class AdbManager extends AbsAdbConnectionManager {
         }
         throw new Exception("Connexion au débogage impossible. Vérifie que « Débogage sans fil » est activé "
                 + "dans les options pour les développeurs, et que l'association est faite."
-                + (last != null && last.getMessage() != null ? " (" + last.getMessage() + ")" : ""));
+                + (last != null ? " (" + last.getClass().getSimpleName()
+                + (last.getMessage() != null ? " : " + last.getMessage() : "") + ")" : ""));
     }
 
     /** Associe l'appli au débogage sans fil avec le port et le code affichés sur la télé. */

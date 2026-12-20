@@ -29,13 +29,22 @@ key KEYCODE_DPAD_CENTER 4
 shot 6-association
 adb forward tcp:18080 tcp:8080
 curl -s --max-time 10 http://127.0.0.1:18080/ > $OUT/page-telephone.html || true
+adb tcpip 5555 || true
+sleep 8
+adb wait-for-device
+adb devices
+adb shell "netstat -ltn 2>/dev/null | grep 5555" > $OUT/port.txt || true
 key KEYCODE_DPAD_DOWN 1
 key KEYCODE_DPAD_CENTER 14
 shot 7a-apres-clic
 key KEYCODE_DPAD_RIGHT 1
 shot 7b
+key KEYCODE_DPAD_CENTER 8
+shot 7c
+key KEYCODE_DPAD_DOWN 1
+shot 7d
 key KEYCODE_DPAD_CENTER 30
-shot 7c-nettoyage
+shot 7e-nettoyage
 adb shell settings get global private_dns_specifier > $OUT/etat.txt
 adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME >> $OUT/etat.txt
 adb shell pm list packages -d >> $OUT/etat.txt
