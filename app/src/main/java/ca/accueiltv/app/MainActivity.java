@@ -100,9 +100,9 @@ public class MainActivity extends Activity {
         // On reconstruit les vignettes : une appli a pu être installée entre-temps
         favRow.removeAllViews();
         for (String[] f : Ui.FAVORIS) {
-            FrameLayout card = Ui.appCard(this, f[0], f[1], 168, 94);
+            FrameLayout card = Ui.appCard(this, f[0], f[1], 150, 84);
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) card.getLayoutParams();
-            lp.setMargins(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
+            lp.setMargins(Ui.dp(this, 11), 0, Ui.dp(this, 11), 0);
             favRow.addView(card, lp);
         }
         if (focusIndex >= 0 && focusIndex < favRow.getChildCount()) {

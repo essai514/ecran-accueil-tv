@@ -34,7 +34,7 @@ public class AppsActivity extends Activity {
         list.setOrientation(LinearLayout.VERTICAL);
         list.setGravity(Gravity.CENTER_HORIZONTAL);
         list.setClipChildren(false);
-        list.setPadding(Ui.dp(this, 48), Ui.dp(this, 32), Ui.dp(this, 48), Ui.dp(this, 48));
+        list.setPadding(Ui.dp(this, 40), Ui.dp(this, 32), Ui.dp(this, 40), Ui.dp(this, 48));
 
         list.addView(Ui.text(this, "Toutes les applis", 28, 0xFFFFFFFF, true),
                 new LinearLayout.LayoutParams(Ui.MATCH, Ui.WRAP));
@@ -50,9 +50,9 @@ public class AppsActivity extends Activity {
                 rlp.topMargin = Ui.dp(this, 24);
                 list.addView(row, rlp);
             }
-            FrameLayout card = Ui.appCard(this, apps.get(i)[0], apps.get(i)[1], 160, 90);
+            FrameLayout card = Ui.appCard(this, apps.get(i)[0], apps.get(i)[1], 150, 84);
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) card.getLayoutParams();
-            lp.setMargins(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
+            lp.setMargins(Ui.dp(this, 9), 0, Ui.dp(this, 9), 0);
             row.addView(card, lp);
         }
 

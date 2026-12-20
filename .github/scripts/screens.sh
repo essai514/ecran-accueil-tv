@@ -18,23 +18,24 @@ key KEYCODE_DPAD_RIGHT
 shot 2-focus-youtube
 key KEYCODE_DPAD_DOWN
 shot 3-focus-boutons
-
-adb shell am start -n ca.accueiltv.app/.AppsActivity
-sleep 6
+key KEYCODE_DPAD_CENTER 6
 shot 4-toutes-les-applis
-
-adb shell am start -n ca.accueiltv.app/.CleanActivity
-sleep 6
+key KEYCODE_BACK 4
+key KEYCODE_DPAD_RIGHT 1
+key KEYCODE_DPAD_RIGHT 1
+key KEYCODE_DPAD_CENTER 6
 shot 5-confidentialite
 key KEYCODE_DPAD_CENTER 4
 shot 6-association
-curl -s --max-time 10 "http://127.0.0.1:8080/" > /dev/null 2>&1 || true
 adb forward tcp:18080 tcp:8080
 curl -s --max-time 10 http://127.0.0.1:18080/ > $OUT/page-telephone.html || true
-key KEYCODE_DPAD_DOWN
-key KEYCODE_DPAD_CENTER 45
-shot 7-nettoyage
-
+key KEYCODE_DPAD_DOWN 1
+key KEYCODE_DPAD_CENTER 14
+shot 7a-apres-clic
+key KEYCODE_DPAD_RIGHT 1
+shot 7b
+key KEYCODE_DPAD_CENTER 30
+shot 7c-nettoyage
 adb shell settings get global private_dns_specifier > $OUT/etat.txt
 adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME >> $OUT/etat.txt
 adb shell pm list packages -d >> $OUT/etat.txt

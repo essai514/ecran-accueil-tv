@@ -192,7 +192,11 @@ final class Ui {
             t.setGravity(Gravity.CENTER);
             t.setMaxLines(2);
             col.addView(t);
-            if (!installed) col.addView(text(a, "Installer", 12, 0xFFB0C4DE, false));
+            if (!installed) {
+                TextView sub = text(a, "Installer", 12, 0xFFB0C4DE, false);
+                sub.setGravity(Gravity.CENTER);
+                col.addView(sub);
+            }
             card.addView(col, new FrameLayout.LayoutParams(MATCH, MATCH));
         }
 
