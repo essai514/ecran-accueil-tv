@@ -1,0 +1,109 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :spake2:compileJava
+> Task :spake2:processResources NO-SOURCE
+> Task :spake2:classes
+> Task :spake2:jar
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :libadb:preBuild UP-TO-DATE
+> Task :libadb:preReleaseBuild UP-TO-DATE
+> Task :libadb:mergeReleaseJniLibFolders
+> Task :libadb:mergeReleaseNativeLibs NO-SOURCE
+> Task :libadb:generateReleaseResValues
+> Task :libadb:copyReleaseJniLibsProjectOnly
+> Task :libadb:generateReleaseResources
+> Task :app:mergeReleaseNativeLibs
+> Task :libadb:packageReleaseResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so.
+
+> Task :app:extractReleaseNativeSymbolTables
+> Task :libadb:javaPreCompileRelease
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :libadb:writeReleaseAarMetadata
+> Task :libadb:parseReleaseLocalResources
+> Task :app:packageReleaseResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :libadb:generateReleaseRFile
+> Task :app:extractDeepLinksRelease
+> Task :app:mergeReleaseResources
+> Task :app:parseReleaseLocalResources
+
+> Task :libadb:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :libadb:extractDeepLinksRelease
+> Task :libadb:bundleLibRuntimeToDirRelease
+> Task :libadb:compileReleaseLibraryResources
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :libadb:bundleLibCompileToJarRelease
+> Task :libadb:prepareReleaseArtProfile
+> Task :app:mergeReleaseArtProfile
+> Task :libadb:bundleLibRuntimeToJarRelease
+> Task :libadb:processReleaseManifest
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:processReleaseResources
+
+> Task :app:compileReleaseJavaWithJavac
+Note: /home/runner/work/ecran-accueil-tv/ecran-accueil-tv/app/src/main/java/ca/accueiltv/app/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :libadb:mergeReleaseShaders
+> Task :libadb:compileReleaseShaders NO-SOURCE
+> Task :libadb:generateReleaseAssets UP-TO-DATE
+> Task :libadb:packageReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :libadb:processReleaseJavaRes NO-SOURCE
+> Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseJavaResource
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :libadb:stripReleaseDebugSymbols NO-SOURCE
+> Task :libadb:copyReleaseJniLibsProjectAndLocalJars
+> Task :libadb:extractDeepLinksForAarRelease
+> Task :libadb:mergeReleaseGeneratedProguardFiles
+> Task :libadb:mergeReleaseConsumerProguardFiles
+> Task :libadb:prepareLintJarForPublish
+> Task :libadb:mergeReleaseJavaResource
+> Task :libadb:mapReleaseSourceSetPaths
+> Task :libadb:mergeReleaseResources
+> Task :libadb:verifyReleaseResources
+> Task :app:mergeExtDexRelease
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :libadb:extractReleaseAnnotations
+> Task :libadb:syncReleaseLibJars
+> Task :libadb:bundleReleaseAar
+> Task :libadb:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797775978858.json
+[Incubating] Problems report is available at: file:///home/runner/work/ecran-accueil-tv/ecran-accueil-tv/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 24s
+74 actionable tasks: 74 executed
