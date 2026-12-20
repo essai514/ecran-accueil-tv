@@ -117,6 +117,7 @@ final class AdbManager extends AbsAdbConnectionManager {
             if (autoConnect(c.getApplicationContext(), 8000) || isConnected()) return;
         } catch (Exception e) {
             last = e;
+            describe(e);
             disconnectQuietly();
         }
         // Ancien « débogage réseau » sur le port 5555
@@ -127,13 +128,13 @@ final class AdbManager extends AbsAdbConnectionManager {
                 if (connect(host, 5555) || isConnected()) return;
             } catch (Exception e) {
                 last = e;
+                describe(e);
                 disconnectQuietly();
             }
         }
         throw new Exception("Connexion au débogage impossible. Vérifie que « Débogage sans fil » est activé "
                 + "dans les options pour les développeurs, et que l'association est faite."
-                + (last != null ? " (" + last.getClass().getSimpleName()
-                + (last.getMessage() != null ? " : " + last.getMessage() : "") + ")" : ""));
+                + (last != null ? " (" + describe(last) + ")" : ""));
     }
 
     /** Associe l'appli au débogage sans fil avec le port et le code affichés sur la télé. */
@@ -170,6 +171,15 @@ final class AdbManager extends AbsAdbConnectionManager {
             }
         }
         return bo.toString("UTF-8").trim();
+    }
+
+    /** Résumé lisible d'une erreur, cause d'origine comprise. */
+    static String describe(Throwable t) {
+        Throwable root = t;
+        while (root.getCause() != null && root.getCause() != root) root = root.getCause();
+        String msg = root.getClass().getSimpleName() + (root.getMessage() != null ? " : " + root.getMessage() : "");
+        android.util.Log.w("AccueilNature", "Erreur ADB", t);
+        return msg;
     }
 
     void disconnectQuietly() {
